@@ -1,0 +1,2074 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+AGENTS.md
+app/favicon.ico
+app/globals.css
+app/layout.tsx
+app/login/page.tsx
+app/page.tsx
+CLAUDE.md
+components/analysis-workspace.tsx
+components/protected.tsx
+components/recent-detections.tsx
+components/top-nav.tsx
+context/auth-context.tsx
+eslint.config.mjs
+firestore.indexes.json
+lib/firebase.ts
+lib/history-types.ts
+lib/modal-api.ts
+lib/persist-detection.ts
+next.config.ts
+package.json
+postcss.config.mjs
+public/file.svg
+public/globe.svg
+public/next.svg
+public/vercel.svg
+public/window.svg
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="app/login/page.tsx">
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/auth-context";
+
+function GoogleIcon() {
+  return (
+    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
+
+const features = [
+  { icon: "🧠", label: "Neural AI" },
+  { icon: "⚡", label: "Instant results" },
+  { icon: "🔒", label: "Stays private" },
+];
+
+export default function LoginPage() {
+  const { user, loading, signInWithGoogle } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && user) router.replace("/");
+  }, [user, loading, router]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--background)]">
+        <div className="relative h-11 w-11">
+          <div className="animate-spin-slow absolute inset-0 rounded-full border-2 border-transparent border-t-cyan-400" />
+          <div className="animate-spin-rev absolute inset-0 rounded-full border-2 border-transparent border-b-violet-500/60" />
+        </div>
+      </div>
+    );
+  }
+
+  if (user) return null;
+
+  return (
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[var(--background)] px-4 py-16">
+      {/* Floating decorative rings */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="animate-float absolute left-[8%] top-[18%] h-28 w-28 rounded-full border border-cyan-500/10" />
+        <div className="animate-float-b absolute right-[10%] top-[22%] h-20 w-20 rounded-full border border-violet-500/10" />
+        <div className="animate-float absolute bottom-[22%] left-[6%] h-20 w-20 rounded-full border border-cyan-400/[0.08]" />
+        <div className="animate-float-b absolute bottom-[18%] right-[8%] h-36 w-36 rounded-full border border-violet-400/[0.07]" />
+        {/* Horizontal accent lines */}
+        <div className="absolute left-0 top-[32%] h-px w-[18%] bg-gradient-to-r from-transparent to-cyan-500/20" />
+        <div className="absolute right-0 bottom-[32%] h-px w-[18%] bg-gradient-to-l from-transparent to-violet-500/20" />
+      </div>
+
+      {/* Card */}
+      <div className="animate-slide-up relative w-full max-w-sm">
+        {/* Animated gradient border */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-[1px] rounded-2xl opacity-70"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(34,211,238,0.4) 0%, rgba(167,139,250,0.25) 50%, rgba(34,211,238,0.15) 100%)",
+            WebkitMask:
+              "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+            WebkitMaskComposite: "xor",
+            maskComposite: "exclude",
+            padding: "1px",
+          }}
+        />
+
+        <div className="card-3d relative overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/70 p-8 shadow-[0_0_80px_-20px_rgba(34,211,238,0.2)] backdrop-blur-2xl">
+          {/* Top shine line */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/35 to-transparent"
+          />
+
+          {/* Scan sweep line */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"
+            style={{ animation: "scan-sweep 5s ease-in-out infinite" }}
+          />
+
+          {/* Logo mark */}
+          <div className="mb-7 flex flex-col items-center gap-3 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 shadow-[0_0_28px_-6px_rgba(34,211,238,0.4)]">
+              <svg
+                className="h-7 w-7 text-cyan-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                aria-hidden
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-gradient-animate text-2xl font-bold tracking-tight">
+                TruthLens AI
+              </h1>
+              <p className="mt-1.5 text-sm text-zinc-500">
+                Detect deepfakes with neural intelligence
+              </p>
+            </div>
+          </div>
+
+          {/* Sign-in button */}
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle()}
+            className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-zinc-800/80 py-3.5 text-sm font-medium text-zinc-100 shadow-inner transition-all duration-300 hover:border-cyan-500/40 hover:bg-zinc-800 hover:shadow-[0_0_28px_-6px_rgba(34,211,238,0.4)]"
+          >
+            {/* Shimmer sweep */}
+            <span
+              aria-hidden
+              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transition-transform duration-700 group-hover:translate-x-full"
+            />
+            <GoogleIcon />
+            <span className="relative">Continue with Google</span>
+          </button>
+
+          {/* Feature pills */}
+          <div className="mt-6 flex items-center justify-center gap-5">
+            {features.map((f) => (
+              <div key={f.label} className="flex flex-col items-center gap-1">
+                <span className="text-lg leading-none">{f.icon}</span>
+                <span className="text-[10px] text-zinc-600">{f.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom shine line */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-400/20 to-transparent"
+          />
+        </div>
+      </div>
+
+      <p className="mt-5 text-center text-xs text-zinc-700">
+        Images are analyzed securely and never shared with third parties.
+      </p>
+    </div>
+  );
+}
+</file>
+
+<file path="components/analysis-workspace.tsx">
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAuth } from "@/context/auth-context";
+import { analyzeWithModalApi } from "@/lib/modal-api";
+import {
+  saveDetectionHistory,
+  uploadDetectionImage,
+} from "@/lib/persist-detection";
+
+type AnalysisStatus = "idle" | "loading" | "result" | "error";
+type AnalysisResult = { label: "FAKE" | "REAL"; confidence: number };
+
+function isImageFile(file: File) {
+  return file.type.startsWith("image/");
+}
+
+/* ── SVG circular confidence gauge ─────────────────── */
+function ConfidenceGauge({
+  confidence,
+  label,
+}: {
+  confidence: number;
+  label: "FAKE" | "REAL";
+}) {
+  const isFake = label === "FAKE";
+  const textColor = isFake ? "#dc143c" : "#34d399";
+  const gradId = isFake ? "gfake" : "greal";
+  const displayValue = Math.round(confidence);
+
+  return (
+    <div className="relative flex h-36 w-36 items-center justify-center">
+      <svg
+        viewBox="0 0 120 120"
+        className="absolute inset-0"
+        style={{ transform: "rotate(-90deg)" }}
+        aria-hidden
+      >
+        <defs>
+          {isFake ? (
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#991b1b" />
+              <stop offset="100%" stopColor="#dc143c" />
+            </linearGradient>
+          ) : (
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#065f46" />
+              <stop offset="100%" stopColor="#34d399" />
+            </linearGradient>
+          )}
+        </defs>
+        {/* Track */}
+        <circle
+          cx="60"
+          cy="60"
+          r="44"
+          fill="none"
+          stroke="rgba(255,255,255,0.06)"
+          strokeWidth="8"
+        />
+        {/* Arc */}
+        <circle
+          cx="60"
+          cy="60"
+          r="44"
+          fill="none"
+          stroke={`url(#${gradId})`}
+          strokeWidth="8"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray={`${displayValue} ${100 - displayValue}`}
+          style={{
+            transition: "stroke-dasharray 1s cubic-bezier(0.16,1,0.3,1)",
+            filter: isFake
+              ? "drop-shadow(0 0 6px rgba(220,20,60,0.55))"
+              : "drop-shadow(0 0 6px rgba(52,211,153,0.55))",
+          }}
+        />
+      </svg>
+      <div className="flex flex-col items-center">
+        <span
+          className="font-mono text-2xl font-black leading-none"
+          style={{ color: textColor }}
+        >
+          {displayValue}%
+        </span>
+        <span className="mt-1 text-[10px] uppercase tracking-wider text-zinc-500">
+          confidence
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ── Step progress indicator ─────────────────────── */
+function StepIndicator({
+  hasFile,
+  status,
+}: {
+  hasFile: boolean;
+  status: AnalysisStatus;
+}) {
+  const step1Done = hasFile;
+  const step2Done = status === "result" || status === "error";
+  const step3Done = status === "result";
+
+  const currentStep = !hasFile
+    ? 1
+    : status === "idle" || status === "loading"
+    ? 2
+    : 3;
+
+  const steps = [
+    { n: 1, label: "Upload", done: step1Done },
+    { n: 2, label: "Analyze", done: step2Done },
+    { n: 3, label: "Results", done: step3Done },
+  ];
+
+  return (
+    <div className="mb-8 flex items-center justify-center">
+      {steps.map((step, i) => (
+        <div key={step.n} className="flex items-center">
+          <div className="flex flex-col items-center gap-1.5">
+            <div
+              className={[
+                "flex h-7 w-7 items-center justify-center rounded-full border text-xs font-bold transition-all duration-500",
+                step.done
+                  ? "border-cyan-400 bg-cyan-500/20 text-cyan-400 shadow-[0_0_14px_-2px_rgba(34,211,238,0.5)]"
+                  : step.n === currentStep
+                  ? "border-violet-400/60 bg-violet-500/15 text-violet-300"
+                  : "border-white/10 bg-zinc-900 text-zinc-600",
+              ].join(" ")}
+            >
+              {step.done ? (
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={3}
+                  aria-hidden
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              ) : (
+                step.n
+              )}
+            </div>
+            <span
+              className={[
+                "text-[10px] font-medium uppercase tracking-wide transition-colors duration-300",
+                step.done
+                  ? "text-cyan-500/70"
+                  : step.n === currentStep
+                  ? "text-zinc-300"
+                  : "text-zinc-600",
+              ].join(" ")}
+            >
+              {step.label}
+            </span>
+          </div>
+          {i < steps.length - 1 && (
+            <div
+              className={[
+                "mx-3 mb-4 h-px w-14 transition-all duration-700",
+                step.done
+                  ? "bg-gradient-to-r from-cyan-400/60 to-violet-400/30"
+                  : "bg-white/[0.07]",
+              ].join(" ")}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Main component ──────────────────────────────── */
+export function AnalysisWorkspace() {
+  const { user } = useAuth();
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [status, setStatus] = useState<AnalysisStatus>("idle");
+  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const clearPreview = useCallback(() => {
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+  }, []);
+
+  const setImageFile = useCallback(
+    (next: File | null) => {
+      clearPreview();
+      setFile(null);
+      setResult(null);
+      setErrorMessage(null);
+      setStatus("idle");
+      if (!next || !isImageFile(next)) return;
+      setFile(next);
+      setPreviewUrl(URL.createObjectURL(next));
+    },
+    [clearPreview]
+  );
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    setImageFile(f ?? null);
+    e.target.value = "";
+  };
+
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(false);
+    const f = e.dataTransfer.files?.[0];
+    if (f) setImageFile(f);
+  };
+
+  const onAnalyze = async () => {
+    if (!file || status === "loading" || !user) return;
+    setStatus("loading");
+    setResult(null);
+    setErrorMessage(null);
+    try {
+      const api = await analyzeWithModalApi(file);
+      const imageUrl = await uploadDetectionImage(file, user.uid);
+      await saveDetectionHistory({
+        userId: user.uid,
+        imageUrl,
+        result: api.result,
+        confidence: api.confidence,
+      });
+      setResult({ label: api.result, confidence: api.confidence });
+      setStatus("result");
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Analysis failed. Try again."
+      );
+      setStatus("error");
+    }
+  };
+
+  return (
+    <div className="flex flex-col">
+      <StepIndicator hasFile={!!file} status={status} />
+
+      <div className="grid flex-1 gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
+        {/* ── Upload column ─────────────────────────── */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center gap-2">
+            <span className="h-px flex-1 bg-white/[0.06]" />
+            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+              Image Source
+            </h2>
+            <span className="h-px flex-1 bg-white/[0.06]" />
+          </div>
+
+          {/* Drop zone */}
+          <div
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                inputRef.current?.click();
+              }
+            }}
+            onClick={() => inputRef.current?.click()}
+            onDrop={onDrop}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDragEnter={(e) => {
+              e.preventDefault();
+              setDragActive(true);
+            }}
+            onDragLeave={() => setDragActive(false)}
+            className={[
+              "card-3d relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 transition-all duration-300",
+              dragActive
+                ? "border-cyan-400/70 bg-cyan-500/[0.04] drop-active-glow"
+                : "border-white/[0.12] bg-zinc-900/50 hover:border-cyan-500/30 hover:bg-zinc-900/70",
+            ].join(" ")}
+          >
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              onChange={onInputChange}
+            />
+
+            {/* Corner targeting brackets */}
+            <div aria-hidden className="pointer-events-none absolute inset-0">
+              <span
+                className={`absolute left-3 top-3 h-5 w-5 rounded-tl-sm border-l-2 border-t-2 transition-colors duration-300 ${
+                  dragActive ? "border-cyan-400/80" : "border-cyan-500/25"
+                }`}
+              />
+              <span
+                className={`absolute right-3 top-3 h-5 w-5 rounded-tr-sm border-r-2 border-t-2 transition-colors duration-300 ${
+                  dragActive ? "border-cyan-400/80" : "border-cyan-500/25"
+                }`}
+              />
+              <span
+                className={`absolute bottom-3 left-3 h-5 w-5 rounded-bl-sm border-b-2 border-l-2 transition-colors duration-300 ${
+                  dragActive ? "border-cyan-400/80" : "border-cyan-500/25"
+                }`}
+              />
+              <span
+                className={`absolute bottom-3 right-3 h-5 w-5 rounded-br-sm border-b-2 border-r-2 transition-colors duration-300 ${
+                  dragActive ? "border-cyan-400/80" : "border-cyan-500/25"
+                }`}
+              />
+            </div>
+
+            {!previewUrl ? (
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="rounded-full border border-white/10 bg-zinc-800/80 p-4 text-cyan-400/80">
+                  <svg
+                    className="h-10 w-10"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.25}
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-zinc-300">
+                    Drop an image here
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-600">
+                    or{" "}
+                    <span className="text-cyan-500/80">click to browse</span>
+                    {" "}· PNG, JPG, WEBP
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="flex w-full flex-col items-center gap-4">
+                {/* Preview with scan effect */}
+                <div className="scanlines relative h-[220px] w-full max-w-[280px] overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-[0_0_32px_-8px_rgba(34,211,238,0.15)]">
+                  <Image
+                    src={previewUrl}
+                    alt="Selected preview"
+                    fill
+                    unoptimized
+                    className="object-contain"
+                    sizes="280px"
+                  />
+                  {/* Moving scan line */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute left-0 right-0 z-10 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+                    style={{ animation: "scan-sweep 3s ease-in-out infinite" }}
+                  />
+                </div>
+                {/* File info */}
+                <div className="text-center">
+                  <p className="max-w-[220px] truncate text-xs font-medium text-zinc-300">
+                    {file?.name}
+                  </p>
+                  <p className="text-[10px] text-zinc-600">
+                    {file ? `${(file.size / 1024).toFixed(0)} KB` : ""}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImageFile(null);
+                  }}
+                  className="text-xs text-zinc-600 underline-offset-2 transition hover:text-zinc-400 hover:underline"
+                >
+                  Remove &amp; reset
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Analyze button */}
+          <button
+            type="button"
+            disabled={!file || status === "loading"}
+            onClick={(e) => {
+              e.stopPropagation();
+              void onAnalyze();
+            }}
+            className="group relative w-full overflow-hidden rounded-xl py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_-6px_rgba(34,211,238,0.4)] transition-all duration-300 enabled:hover:shadow-[0_0_40px_-4px_rgba(34,211,238,0.6)] enabled:hover:brightness-110 enabled:active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
+            style={{
+              background:
+                "linear-gradient(135deg, #0e7490 0%, #5b21b6 100%)",
+            }}
+          >
+            {/* Shimmer sweep */}
+            <span
+              aria-hidden
+              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-enabled:group-hover:translate-x-full"
+            />
+            <span className="relative flex items-center justify-center gap-2">
+              {status === "loading" ? (
+                <>
+                  <svg
+                    className="h-4 w-4 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      className="opacity-25"
+                    />
+                    <path
+                      d="M4 12a8 8 0 018-8"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      className="opacity-75"
+                    />
+                  </svg>
+                  Analyzing&hellip;
+                </>
+              ) : (
+                <>
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  Analyze Authenticity
+                </>
+              )}
+            </span>
+          </button>
+        </section>
+
+        {/* ── Results column ──────────────────────── */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center gap-2">
+            <span className="h-px flex-1 bg-white/[0.06]" />
+            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+              Analysis Result
+            </h2>
+            <span className="h-px flex-1 bg-white/[0.06]" />
+          </div>
+
+          <div className="card-3d flex min-h-[300px] flex-col rounded-2xl border border-white/[0.08] bg-zinc-900/50 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] backdrop-blur-sm lg:min-h-[380px]">
+            {/* IDLE */}
+            {status === "idle" && (
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
+                <div className="rounded-2xl border border-white/[0.07] bg-zinc-800/40 p-5">
+                  <svg
+                    className="h-10 w-10 text-zinc-700"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1}
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    />
+                  </svg>
+                </div>
+                <p className="max-w-[200px] text-sm leading-relaxed text-zinc-600">
+                  Upload an image and click Analyze to begin detection.
+                </p>
+              </div>
+            )}
+
+            {/* LOADING */}
+            {status === "loading" && (
+              <div className="flex flex-1 flex-col items-center justify-center gap-6">
+                {/* Orbital rings spinner */}
+                <div className="relative h-20 w-20">
+                  <div className="animate-spin-slow absolute inset-0 rounded-full border-2 border-dashed border-cyan-500/20" />
+                  <div className="animate-spin-rev absolute inset-2 rounded-full border-2 border-transparent border-t-violet-400 border-r-cyan-400/60" />
+                  <div
+                    className="absolute inset-4 rounded-full border-2 border-transparent border-b-cyan-300 border-l-violet-400/50"
+                    style={{ animation: "spin-slow 6s linear infinite" }}
+                  />
+                  <div className="absolute inset-[30%] rounded-full bg-gradient-to-br from-cyan-500/40 to-violet-500/40 blur-sm" />
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <p className="text-gradient-animate text-sm font-semibold">
+                    Analyzing neural patterns
+                  </p>
+                  <p className="text-xs text-zinc-600">Running AI inference&hellip;</p>
+                </div>
+              </div>
+            )}
+
+            {/* ERROR */}
+            {status === "error" && (
+              <div className="animate-slide-up flex flex-1 flex-col items-center justify-center gap-4 px-2 text-center">
+                <div className="rounded-2xl border border-red-500/25 bg-red-950/30 p-4 text-red-400">
+                  <svg
+                    className="h-9 w-9"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.25}
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-medium text-red-300">Analysis failed</p>
+                  {errorMessage && (
+                    <p className="mt-1 max-w-sm text-xs leading-relaxed text-zinc-500">
+                      {errorMessage}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMessage(null);
+                    setStatus("idle");
+                  }}
+                  className="rounded-lg border border-white/10 px-4 py-2 text-xs text-zinc-300 transition hover:border-cyan-500/40 hover:text-white"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
+
+            {/* RESULT */}
+            {status === "result" && result && (
+              <div className="animate-slide-up flex flex-1 flex-col items-center justify-center gap-6 py-4">
+                {/* Verdict badge with 3D flip reveal */}
+                <div
+                  className={[
+                    "animate-flip-badge flex min-w-[160px] flex-col items-center rounded-2xl border-2 px-8 py-5",
+                    result.label === "FAKE"
+                      ? "border-[crimson]/60 bg-red-950/40 shadow-[0_0_60px_-15px_rgba(220,20,60,0.5)]"
+                      : "border-emerald-400/60 bg-emerald-950/35 shadow-[0_0_60px_-15px_rgba(52,211,153,0.4)]",
+                  ].join(" ")}
+                >
+                  <span
+                    className={[
+                      "text-5xl font-black tracking-tighter sm:text-6xl",
+                      result.label === "FAKE"
+                        ? "text-[crimson]"
+                        : "text-emerald-400",
+                    ].join(" ")}
+                    style={{
+                      textShadow:
+                        result.label === "FAKE"
+                          ? "0 0 20px rgba(220,20,60,0.5), 0 0 40px rgba(220,20,60,0.25)"
+                          : "0 0 20px rgba(52,211,153,0.5), 0 0 40px rgba(52,211,153,0.25)",
+                    }}
+                  >
+                    {result.label}
+                  </span>
+                  <span
+                    className={`mt-1.5 text-[10px] uppercase tracking-widest ${
+                      result.label === "FAKE"
+                        ? "text-red-400/60"
+                        : "text-emerald-500/60"
+                    }`}
+                  >
+                    {result.label === "FAKE"
+                      ? "AI-generated detected"
+                      : "Authentic image"}
+                  </span>
+                </div>
+
+                {/* Circular confidence gauge */}
+                <ConfidenceGauge
+                  confidence={result.confidence}
+                  label={result.label}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setImageFile(null)}
+                  className="text-xs text-zinc-600 underline-offset-2 transition hover:text-zinc-400 hover:underline"
+                >
+                  Analyze another image →
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="components/protected.tsx">
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/auth-context";
+
+export function Protected({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--background)]">
+        <div
+          className="h-9 w-9 animate-spin rounded-full border-2 border-[var(--accent)]/25 border-t-[var(--accent)]"
+          aria-hidden
+        />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  return <>{children}</>;
+}
+</file>
+
+<file path="components/recent-detections.tsx">
+"use client";
+
+import Image from "next/image";
+import {
+  collection,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  where,
+} from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { db } from "@/lib/firebase";
+import type { HistoryDoc } from "@/lib/history-types";
+import { clearDetectionHistory } from "@/lib/persist-detection";
+import { useAuth } from "@/context/auth-context";
+
+type Entry = HistoryDoc & { id: string };
+
+function formatDate(ts: Entry["createdAt"]) {
+  if (!ts) return "—";
+  try {
+    return ts.toDate().toLocaleString(undefined, {
+      dateStyle: "short",
+      timeStyle: "short",
+    });
+  } catch {
+    return "—";
+  }
+}
+
+function Skeleton() {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <li
+          key={i}
+          className="overflow-hidden rounded-xl border border-white/[0.07] bg-zinc-900/40"
+        >
+          <div className="aspect-square animate-pulse bg-zinc-800/70" />
+          <div className="space-y-1.5 p-2.5">
+            <div className="mx-auto h-4 w-12 animate-pulse rounded-md bg-zinc-800/70" />
+            <div className="mx-auto h-2 w-16 animate-pulse rounded bg-zinc-800/50" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center gap-4 py-14 text-center">
+      <div className="rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6">
+        <svg
+          className="h-12 w-12 text-zinc-700"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={0.75}
+          aria-hidden
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+          />
+        </svg>
+      </div>
+      <div>
+        <p className="font-medium text-zinc-500">No detections yet</p>
+        <p className="mt-1 text-xs text-zinc-700">
+          Analyze an image to start building your history.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function RecentDetectionsList({ userId }: { userId: string }) {
+  const [items, setItems] = useState<Entry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [clearing, setClearing] = useState(false);
+
+  useEffect(() => {
+    const q = query(
+      collection(db, "history"),
+      where("userId", "==", userId),
+      orderBy("createdAt", "desc"),
+      limit(24)
+    );
+
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        setItems(
+          snap.docs.map((d) => {
+            const data = d.data() as Partial<HistoryDoc>;
+            return {
+              id: d.id,
+              userId: String(data.userId ?? ""),
+              imageUrl: String(data.imageUrl ?? ""),
+              result: data.result === "REAL" ? "REAL" : "FAKE",
+              confidence:
+                typeof data.confidence === "number" ? data.confidence : 0,
+              createdAt: data.createdAt ?? null,
+            };
+          })
+        );
+        setLoading(false);
+        setError(null);
+      },
+      (err) => {
+        console.error(err);
+        setError(err.message || "Could not load history.");
+        setLoading(false);
+      }
+    );
+
+    return () => unsub();
+  }, [userId]);
+
+  const handleClear = async () => {
+    setClearing(true);
+    try {
+      await clearDetectionHistory(userId);
+      setConfirming(false);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setClearing(false);
+    }
+  };
+
+  if (loading) return <Skeleton />;
+
+  if (error) {
+    return (
+      <p className="rounded-xl border border-red-500/25 bg-red-950/25 px-4 py-3 text-sm text-red-300">
+        {error}
+      </p>
+    );
+  }
+
+  if (items.length === 0) return <EmptyState />;
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Clear history controls */}
+      <div className="flex items-center justify-end">
+        {!confirming ? (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs text-zinc-500 transition-all hover:border-red-500/40 hover:text-red-400"
+          >
+            <svg
+              className="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+              />
+            </svg>
+            Clear history
+          </button>
+        ) : (
+          <div className="animate-slide-up flex items-center gap-2 rounded-xl border border-red-500/25 bg-red-950/20 px-3 py-2">
+            <span className="text-xs text-red-300">
+              Delete all {items.length} detection{items.length !== 1 ? "s" : ""}?
+            </span>
+            <button
+              type="button"
+              disabled={clearing}
+              onClick={() => void handleClear()}
+              className="rounded-md bg-red-600/80 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-red-600 disabled:opacity-50"
+            >
+              {clearing ? "Clearing…" : "Yes, delete"}
+            </button>
+            <button
+              type="button"
+              disabled={clearing}
+              onClick={() => setConfirming(false)}
+              className="rounded-md border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400 transition hover:border-white/20 hover:text-white disabled:opacity-50"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </div>
+
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      {items.map((item) => (
+        <li
+          key={item.id}
+          className="card-3d group overflow-hidden rounded-xl border border-white/[0.08] bg-zinc-900/50 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]"
+        >
+          {/* Image with scanlines */}
+          <div className="scanlines relative aspect-square bg-black/50">
+            {item.imageUrl ? (
+              <Image
+                src={item.imageUrl}
+                alt=""
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                sizes="(max-width: 640px) 50vw, 160px"
+                unoptimized
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-xs text-zinc-700">
+                No image
+              </div>
+            )}
+            {/* Hover overlay showing verdict */}
+            <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span
+                className={[
+                  "rounded-lg px-3 py-1.5 text-xs font-black uppercase tracking-wide",
+                  item.result === "FAKE"
+                    ? "bg-red-950/90 text-[crimson] ring-1 ring-[crimson]/40"
+                    : "bg-emerald-950/90 text-emerald-400 ring-1 ring-emerald-400/35",
+                ].join(" ")}
+              >
+                {item.result}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 p-2.5">
+            <div className="flex justify-center">
+              <span
+                className={[
+                  "rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                  item.result === "FAKE"
+                    ? "bg-red-950/80 text-[crimson] ring-1 ring-red-500/30"
+                    : "bg-emerald-950/80 text-emerald-400 ring-1 ring-emerald-500/25",
+                ].join(" ")}
+              >
+                {item.result}
+              </span>
+            </div>
+            {/* Mini confidence bar */}
+            <div className="h-1 overflow-hidden rounded-full bg-zinc-800/60">
+              <div
+                className={[
+                  "h-full rounded-full transition-[width] duration-700",
+                  item.result === "FAKE"
+                    ? "bg-gradient-to-r from-red-800 to-[crimson]"
+                    : "bg-gradient-to-r from-emerald-800 to-emerald-400",
+                ].join(" ")}
+                style={{ width: `${item.confidence}%` }}
+              />
+            </div>
+            <p className="text-center text-[9px] leading-tight text-zinc-600">
+              {formatDate(item.createdAt)}
+            </p>
+          </div>
+        </li>
+      ))}
+      </ul>
+    </div>
+  );
+}
+
+export function RecentDetections() {
+  const { user } = useAuth();
+  if (!user) return null;
+
+  return (
+    <section className="mt-12">
+      <div className="mb-6 flex items-center gap-3">
+        <div className="h-px flex-1 bg-gradient-to-r from-white/[0.06] to-transparent" />
+        <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+          <svg
+            className="h-3.5 w-3.5 text-cyan-500/60"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            aria-hidden
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          Recent Detections
+        </h2>
+        <div className="h-px flex-1 bg-gradient-to-l from-white/[0.06] to-transparent" />
+      </div>
+      <RecentDetectionsList key={user.uid} userId={user.uid} />
+    </section>
+  );
+}
+</file>
+
+<file path="components/top-nav.tsx">
+"use client";
+
+import Image from "next/image";
+import { useAuth } from "@/context/auth-context";
+
+export function TopNav() {
+  const { user, signOut } = useAuth();
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[var(--background)]/85 backdrop-blur-2xl">
+      {/* Top shimmer line */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+      />
+
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        {/* Brand */}
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 shadow-[0_0_12px_-3px_rgba(34,211,238,0.35)]">
+            <svg
+              className="h-4 w-4 text-cyan-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              aria-hidden
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+          </div>
+          <span className="text-gradient-animate text-base font-semibold tracking-tight">
+            TruthLens AI
+          </span>
+        </div>
+
+        {/* User controls */}
+        <div className="flex items-center gap-3">
+          {user?.displayName && (
+            <span className="hidden text-xs text-zinc-500 sm:block">
+              {user.displayName}
+            </span>
+          )}
+
+          {user?.photoURL ? (
+            <Image
+              src={user.photoURL}
+              alt={user.displayName ?? "Profile"}
+              width={32}
+              height={32}
+              className="rounded-full ring-2 ring-cyan-400/30"
+            />
+          ) : (
+            <div
+              className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-500/30 to-violet-500/30 ring-2 ring-violet-500/25"
+              aria-hidden
+            />
+          )}
+
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-400 transition-all hover:border-cyan-500/40 hover:text-white"
+          >
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="context/auth-context.tsx">
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signOut as firebaseSignOut,
+  type User,
+} from "firebase/auth";
+import { auth } from "@/lib/firebase";
+
+type AuthContextValue = {
+  user: User | null;
+  loading: boolean;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const signInWithGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+  };
+
+  const signOut = async () => {
+    await firebaseSignOut(auth);
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{ user, loading, signInWithGoogle, signOut }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+  return ctx;
+}
+</file>
+
+<file path="firestore.indexes.json">
+{
+  "indexes": [
+    {
+      "collectionGroup": "history",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "userId", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
+</file>
+
+<file path="lib/firebase.ts">
+import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
+
+const firebaseConfig = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+};
+
+function createFirebaseApp(): FirebaseApp {
+  if (getApps().length > 0) {
+    return getApps()[0]!;
+  }
+  return initializeApp(firebaseConfig);
+}
+
+export const app = createFirebaseApp();
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
+</file>
+
+<file path="lib/history-types.ts">
+import type { Timestamp } from "firebase/firestore";
+
+export type HistoryDoc = {
+  userId: string;
+  imageUrl: string;
+  result: "FAKE" | "REAL";
+  confidence: number;
+  createdAt: Timestamp | null;
+};
+</file>
+
+<file path="lib/modal-api.ts">
+export type DetectionLabel = "FAKE" | "REAL";
+
+function getModalApiUrl(): string {
+  const base = process.env.NEXT_PUBLIC_MODAL_API_URL;
+  if (!base?.trim()) {
+    throw new Error("NEXT_PUBLIC_MODAL_API_URL is not set.");
+  }
+  return base.replace(/\/$/, "");
+}
+
+function normalizeLabel(raw: unknown): DetectionLabel {
+  if (typeof raw === "boolean") {
+    return raw ? "FAKE" : "REAL";
+  }
+  if (typeof raw === "number") {
+    if (raw === 1) return "FAKE";
+    if (raw === 0) return "REAL";
+  }
+  const s = String(raw ?? "").trim().toUpperCase();
+  if (s === "FAKE" || s === "REAL") return s;
+  if (s.includes("FAKE") || s === "0" || s === "FALSE") return "FAKE";
+  if (s.includes("REAL") || s === "1" || s === "TRUE") return "REAL";
+  throw new Error(`Unexpected result value: ${String(raw)}`);
+}
+
+function normalizeConfidence(raw: unknown): number {
+  if (typeof raw !== "number" || !Number.isFinite(raw)) {
+    return 0;
+  }
+  if (raw >= 0 && raw <= 1) {
+    return Math.round(raw * 100);
+  }
+  return Math.round(Math.min(100, Math.max(0, raw)));
+}
+
+type ModalJsonBody = {
+  result?: unknown;
+  confidence?: unknown;
+};
+
+/**
+ * POSTs the image as multipart/form-data to the Modal API base URL.
+ * Expects JSON: { result, confidence }
+ */
+export async function analyzeWithModalApi(
+  file: File
+): Promise<{ result: DetectionLabel; confidence: number }> {
+  const url = getModalApiUrl();
+  const body = new FormData();
+  body.append("file", file, file.name);
+
+  const res = await fetch(url, {
+    method: "POST",
+    body,
+  });
+
+  const text = await res.text();
+  let data: ModalJsonBody = {};
+  try {
+    data = text ? (JSON.parse(text) as ModalJsonBody) : {};
+  } catch {
+    throw new Error("Modal API returned non-JSON response.");
+  }
+
+  if (!res.ok) {
+    const msg =
+      typeof (data as { error?: string }).error === "string"
+        ? (data as { error: string }).error
+        : text || res.statusText;
+    throw new Error(msg || `Request failed (${res.status})`);
+  }
+
+  return {
+    result: normalizeLabel(data.result),
+    confidence: normalizeConfidence(data.confidence),
+  };
+}
+</file>
+
+<file path="lib/persist-detection.ts">
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  query,
+  serverTimestamp,
+  where,
+} from "firebase/firestore";
+import { deleteObject, getDownloadURL, listAll, ref, uploadBytes } from "firebase/storage";
+import type { DetectionLabel } from "@/lib/modal-api";
+import { db, storage } from "@/lib/firebase";
+
+function safeFileName(name: string) {
+  const base = name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
+  return base || "image";
+}
+
+export async function uploadDetectionImage(
+  file: File,
+  userId: string
+): Promise<string> {
+  const objectPath = `detections/${userId}/${Date.now()}_${safeFileName(file.name)}`;
+  const storageRef = ref(storage, objectPath);
+  await uploadBytes(storageRef, file, {
+    contentType: file.type || "application/octet-stream",
+  });
+  return getDownloadURL(storageRef);
+}
+
+export async function saveDetectionHistory(params: {
+  userId: string;
+  imageUrl: string;
+  result: DetectionLabel;
+  confidence: number;
+}) {
+  const { userId, imageUrl, result, confidence } = params;
+  await addDoc(collection(db, "history"), {
+    userId,
+    imageUrl,
+    result,
+    confidence,
+    createdAt: serverTimestamp(),
+  });
+}
+
+export async function clearDetectionHistory(userId: string): Promise<void> {
+  // Delete all Firestore history documents for this user
+  const q = query(collection(db, "history"), where("userId", "==", userId));
+  const snap = await getDocs(q);
+  await Promise.all(
+    snap.docs.map((d) => deleteDoc(doc(db, "history", d.id)))
+  );
+
+  // Delete all stored image files under detections/{userId}/
+  try {
+    const folderRef = ref(storage, `detections/${userId}`);
+    const listed = await listAll(folderRef);
+    await Promise.all(listed.items.map((item) => deleteObject(item)));
+  } catch {
+    // Folder may not exist yet — not an error
+  }
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #050709;
+  --foreground: #e4e4e7;
+  --accent: #22d3ee;
+  --accent-violet: #a78bfa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Keyframes ────────────────────────────────────── */
+
+@keyframes orb-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(40px, -30px) scale(1.12); }
+  70%       { transform: translate(-20px, 15px) scale(0.94); }
+}
+
+@keyframes orb-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35%       { transform: translate(-50px, 20px) scale(1.08); }
+  65%       { transform: translate(25px, -35px) scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-10px) rotate(0.4deg); }
+  66%       { transform: translateY(-5px) rotate(-0.3deg); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(0.6deg); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-rev {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  70%  { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes flip-badge {
+  from { opacity: 0; transform: perspective(600px) rotateY(-90deg) scale(0.85); }
+  to   { opacity: 1; transform: perspective(600px) rotateY(0deg)   scale(1); }
+}
+
+@keyframes scan-sweep {
+  0%   { top: -2%;  opacity: 1; }
+  85%  { top: 96%;  opacity: 1; }
+  100% { top: 96%;  opacity: 0; }
+}
+
+/* ── Animation utility classes ─────────────────────── */
+
+.animate-float      { animation: float   5s ease-in-out infinite; }
+.animate-float-b    { animation: float-b 4.2s ease-in-out infinite; animation-delay: 0.8s; }
+.animate-spin-slow  { animation: spin-slow 10s linear infinite; }
+.animate-spin-rev   { animation: spin-rev   7s linear infinite; }
+.animate-slide-up   { animation: slide-up  0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-flip-badge { animation: flip-badge 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-shimmer    { background-size: 200% auto; animation: shimmer 2.8s linear infinite; }
+.animate-orb-a      { animation: orb-a  9s  ease-in-out infinite; }
+.animate-orb-b      { animation: orb-b  12s ease-in-out infinite; }
+
+/* ── 3-D card hover ──────────────────────────────────  */
+
+.card-3d {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform: perspective(900px) rotateX(-2deg) rotateY(2.5deg) translateY(-5px);
+  box-shadow:
+    0 28px 56px -14px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+    6px 10px 24px -8px rgba(34, 211, 238, 0.12),
+    -6px -4px 20px -8px rgba(167, 139, 250, 0.08);
+}
+
+/* ── Scanlines overlay ───────────────────────────────  */
+
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent        0px,
+    transparent        3px,
+    rgba(0, 0, 0, 0.05) 3px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 2;
+}
+
+/* ── Drag-active glow border ─────────────────────────  */
+
+.drop-active-glow {
+  box-shadow:
+    0 0 0 2px rgba(34, 211, 238, 0.55),
+    0 0 40px -6px rgba(34, 211, 238, 0.35),
+    inset 0 0 28px -10px rgba(34, 211, 238, 0.12);
+}
+
+/* ── Animated gradient text ─────────────────────────   */
+
+.text-gradient-animate {
+  background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 50%, #22d3ee 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+</file>
+
+<file path="app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { AuthProvider } from "@/context/auth-context";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "TruthLens AI",
+  description: "Deepfake image detection powered by AI",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="relative min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+        {/* Animated scene background */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          {/* Perspective grid */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(34,211,238,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.025) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+            }}
+          />
+          {/* Ambient orb — top-left cyan */}
+          <div className="animate-orb-a absolute -left-[15%] -top-[15%] h-[70%] w-[70%] rounded-full bg-cyan-500/[0.05] blur-[100px]" />
+          {/* Ambient orb — bottom-right violet */}
+          <div className="animate-orb-b absolute -bottom-[15%] -right-[15%] h-[70%] w-[70%] rounded-full bg-violet-500/[0.05] blur-[100px]" />
+          {/* Center diffuse glow */}
+          <div className="absolute left-[30%] top-[30%] h-[50%] w-[50%] rounded-full bg-cyan-400/[0.025] blur-[80px]" />
+          {/* Vignette */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, transparent 40%, rgba(5,7,9,0.7) 100%)",
+            }}
+          />
+        </div>
+
+        <AuthProvider>{children}</AuthProvider>
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="app/page.tsx">
+import { AnalysisWorkspace } from "@/components/analysis-workspace";
+import { Protected } from "@/components/protected";
+import { RecentDetections } from "@/components/recent-detections";
+import { TopNav } from "@/components/top-nav";
+
+export default function Home() {
+  return (
+    <Protected>
+      <div className="flex min-h-screen flex-col">
+        <TopNav />
+        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10">
+          {/* Hero */}
+          <div className="mb-10 text-center">
+            <h1 className="text-gradient-animate text-3xl font-bold tracking-tight sm:text-4xl">
+              Deepfake Detection
+            </h1>
+            <p className="mt-2.5 text-sm text-zinc-500">
+              Upload any image to instantly verify its authenticity with neural AI
+            </p>
+          </div>
+
+          <AnalysisWorkspace />
+          <RecentDetections />
+        </main>
+      </div>
+    </Protected>
+  );
+}
+</file>
+
+<file path="CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        pathname: "/**",
+      },
+    ],
+  },
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "deepfake-ap",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "firebase": "^12.11.0",
+    "next": "16.2.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>
